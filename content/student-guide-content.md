@@ -15,13 +15,34 @@ It also overlaps heavily with other engineering fields. Electrical engineering, 
 
 ### Common paths within the field
 Here are a few directions to explore. Most people try several before settling.
-- **Software engineering:** building applications and services, split into front-end (what users see), back-end (servers, databases, APIs), and full-stack.
-- **AI / machine learning:** building models and the systems that use them.
-- **Cybersecurity:** protecting systems, finding vulnerabilities, and responding to threats.
-- **Game development:** graphics, engines, and interactive experiences.
-- **Cloud, DevOps, and systems:** infrastructure, deployment, reliability, and scale.
-- **Data engineering and analytics:** collecting, moving, and making sense of data.
-- **Embedded and robotics:** software that controls hardware.
+- **Software engineering:** building applications and services, split into front-end (what users see), back-end (servers, databases, APIs), and full-stack. Example projects:
+  - **Study-group scheduler:** a web app where classmates mark when they're free and it shows the best times to meet.
+  - **Campus events API:** a back-end service that stores club events and feeds a simple page that lists them.
+  - **Personal portfolio site:** a front-end site that shows your projects, built from scratch and put online.
+- **AI / machine learning:** building models and the systems that use them. Example projects:
+  - **Image classifier:** train a model to tell a few kinds of objects apart from photos you take yourself.
+  - **Class-notes chatbot:** a small assistant that answers questions using only your own course notes.
+  - **Prediction from public data:** predict something like house prices or game results from a public dataset, then explain which factors mattered most.
+- **Cybersecurity:** protecting systems, finding vulnerabilities, and responding to threats. Example projects:
+  - **Password strength checker:** a tool that scores a password and explains why a weak one is weak.
+  - **Practice challenges write-up:** work through beginner capture-the-flag challenges and write up how you solved each one.
+  - **Log watcher:** a script that reads a server log and flags suspicious activity, like many failed logins from one address.
+- **Game development:** graphics, engines, and interactive experiences. Example projects:
+  - **Small 2D game:** a finished, playable puzzle or platformer with a start screen, levels, and a score.
+  - **One-mechanic prototype:** a short demo of a single idea, like a grappling hook or a dialogue system.
+  - **Game jam entry:** build a complete small game around a theme in a weekend.
+- **Cloud, DevOps, and systems:** infrastructure, deployment, reliability, and scale. Example projects:
+  - **Automatic deploys:** put a small app in a container and set it up to test and deploy itself every time you push to GitHub.
+  - **Uptime monitor:** check a website on a schedule and alert yourself when it goes down or gets slow.
+  - **Infrastructure as code:** describe a small cloud setup, like a server and a database, in files so you can create and delete it with one command.
+- **Data engineering and analytics:** collecting, moving, and making sense of data. Example projects:
+  - **Daily data pipeline:** pull data from a public API each day, clean it, and store it in a database.
+  - **Question-driven dashboard:** turn a dataset you care about, like sports stats or music you listen to, into charts that answer one question.
+  - **Your own data:** export your own music, fitness, or spending history and look for patterns in it.
+- **Embedded and robotics:** software that controls hardware. Example projects:
+  - **Sensor station:** a small board (Arduino or Raspberry Pi) that reads temperature and shows it on a screen or a web page.
+  - **Plant monitor:** check soil moisture and turn on a small pump, or send an alert, when the plant needs water.
+  - **Line-following robot:** a small wheeled robot that follows a line or steers around obstacles.
 
 ### Finding your niche and passion
 **You find your niche by building projects.** Reading about a field only goes so far. When you build something, you find out which parts you enjoy and which you don't. (The next section covers how to build projects.)
@@ -110,11 +131,15 @@ Have these four things ready before you apply. Each one matters.
 2. **LinkedIn**
    LinkedIn is social media for your career. It shows how involved you are beyond coursework, such as clubs and job updates, and it is especially valuable for networking.
 
+   [Sign up for LinkedIn](https://www.linkedin.com/signup)
+
 3. **Professional email**
    Use an email based on your first and last name, not a gamer tag or nickname. It's often the first impression a recruiter gets.
 
 4. **GitHub repository**
    Your GitHub is your portfolio and living proof of your experience. Anyone can claim they built a website or a RAG system, but a repository lets employers see the work and confirm you used the tools your resume lists.
+
+   [Sign up for GitHub](https://github.com/signup)
 
 ### Where to find internships
 Browse the community-maintained list of 2027 software engineering college jobs and internships: [2027-SWE-College-Jobs](https://github.com/speedyapply/2027-SWE-College-Jobs?tab=readme-ov-file)
@@ -134,6 +159,8 @@ A resume is a one-page snapshot of your skills, experience, and impact. Recruite
 5. **Leadership**: clubs, organizations, and officer roles.
 
 *Note:* With little or no experience, move **Projects** above **Experience**. As you gain internships, lead with Experience.
+
+*Tip: Resume Template!!* Don't start from a blank page. Use this [resume template](https://docs.google.com/document/d/1H1ZbM-6ZcqGI4EtSkXAbkbZx7lbZdChUYV_xv70Nnp8/edit?tab=t.0), which follows the section order above. Open it and choose **File → Make a copy** to get your own editable copy in your Google Docs, then replace the placeholder text with your own. The formatting notes at the bottom explain the font sizes, spacing, and margins; delete them before you send your resume.
 
 ### What every resume must have
 - **Contact header**: name, professional email, phone, LinkedIn, and GitHub (see Required Materials).

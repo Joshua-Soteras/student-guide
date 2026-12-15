@@ -1,0 +1,79 @@
+{
+  "checklist": [
+    {
+      "group": "Getting started",
+      "items": [
+        {
+          "id": "niche",
+          "text": "Explore a niche that interests you",
+          "card": "finding-your-niche-and-passion"
+        },
+        {
+          "id": "club",
+          "text": "Join a club or organization",
+          "card": "the-importance-of-club-organizations"
+        },
+        {
+          "id": "project",
+          "text": "Build a project outside of class",
+          "card": "finding-your-niche-and-passion"
+        }
+      ]
+    },
+    {
+      "group": "Get ready to apply",
+      "items": [
+        {
+          "id": "basics",
+          "text": "Set up a professional email, LinkedIn and GitHub",
+          "card": "required-materials"
+        },
+        {
+          "id": "resume",
+          "text": "Write your resume",
+          "card": "recommended-section-order"
+        },
+        {
+          "id": "xyz",
+          "text": "Rewrite your bullets with the XYZ formula",
+          "card": "try-xyz"
+        }
+      ]
+    },
+    {
+      "group": "Apply",
+      "items": [
+        {
+          "id": "first-app",
+          "text": "Send your first application",
+          "card": "online-job-applications"
+        },
+        {
+          "id": "five-apps",
+          "text": "Apply to 5 places",
+          "card": "where-to-find-internships"
+        },
+        {
+          "id": "cold",
+          "text": "Send a cold message to a recruiter or employee",
+          "card": "networking-and-cold-outreach"
+        }
+      ]
+    },
+    {
+      "group": "Interview",
+      "items": [
+        {
+          "id": "pitch",
+          "text": "Practice your elevator pitch out loud",
+          "card": "elevator-pitch"
+        },
+        {
+          "id": "stories",
+          "text": "Prepare 4 to 6 STAR stories",
+          "card": "try-star"
+        }
+      ]
+    }
+  ]
+}

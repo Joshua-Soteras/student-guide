@@ -1,0 +1,37 @@
+[
+  {
+    "q": "Give me your elevator pitch.",
+    "a": "Aim for about 30 seconds to 2 minutes. A common structure: greeting and name, background, experience and strengths, interest in them, and the ask. Practice out loud until it sounds natural, not memorized.",
+    "card": "elevator-pitch"
+  },
+  {
+    "q": "Tell me about a time you faced a challenge.",
+    "a": "This is a behavioral question, so use STAR: Situation, Task, Action, Result. Focus on what you did, say \"I\" rather than \"we\", and share the result with numbers if you can. Tell it as a story, not a list of labels.",
+    "card": "the-star-method"
+  },
+  {
+    "q": "Tell me about a time you had a conflict with a team member. How did you resolve it?",
+    "a": "Interviewers ask this to see how you act in situations that come up on a real team. Be honest, and structure your answer with the STAR method.",
+    "card": "interview-stages"
+  },
+  {
+    "q": "Where do you live? Are you available to work remotely? Are you open to relocating?",
+    "a": "These are typical phone screening questions, often from a recruiter. The conversation is short and basic, so have your answers ready.",
+    "card": "interview-stages"
+  },
+  {
+    "q": "Walk me through a project you built.",
+    "a": "Some interviews go deep into your own projects: how you built them, which tools you chose and why, and what problems you ran into.",
+    "card": "interview-stages"
+  },
+  {
+    "q": "You're building a social media app and your user base is growing quickly. How do you scale it? Which services would you use, and how would you host them?",
+    "a": "This is a system design question, an increasingly common focus in software engineering technical interviews. Think through which services you would pick, and why.",
+    "card": "interview-stages"
+  },
+  {
+    "q": "Why do you want to work at this company, or in this role?",
+    "a": "This is step four of the elevator pitch: your interest in them. Tailor it to each company.",
+    "card": "elevator-pitch"
+  }
+]

@@ -25,6 +25,7 @@ nothing in `build.mjs` rewrites the content, it only decides how each piece look
 | `## Section 3: Internships` | A numbered section (shows in the contents list) |
 | `### Why internships matter` | A collapsible card inside that section |
 | `*Tip:* ...` / `*Note:* ...` | A tip / note callout |
+| `*Tip: Your Title!!* ...` | A featured tip: the same callout with your own title, and an outline that pulses slowly so it gets noticed (it stays lit, without pulsing, in Calm mode). Used once, for the resume template |
 | `**Disclaimer:** ...` | A disclaimer callout |
 | `**Tips**` followed by a list | A tips callout |
 | `**Example**` followed by a quote or list | An example callout |
@@ -37,6 +38,42 @@ nothing in `build.mjs` rewrites the content, it only decides how each piece look
 | Any other `>` quote | A styled quote |
 
 Links to other websites automatically open in a new tab and say so to screen readers.
+
+## The look
+
+It matches the portfolio (soteras.dev): a moonlit navy sky with stars, drifting clouds and copper fireflies, glass panels with thin borders, Cinzel headings, Fira Code labels, and a moon at tonight's real phase. **Night** is the default; **Dawn** is the pale version, and it is also what prints.
+
+- All colours live in two palettes at the top of `src/styles.css` (the dawn values in `:root`, the night values under `html:not([data-theme="dawn"])`). Change a colour there and it changes everywhere. Blue marks "you are here" and anything clickable; copper marks things that are done.
+- The sky is plain HTML and CSS made by `build.mjs` (`skyHtml`), with the same seed as the portfolio, so it is the same sky and works without scripts. "Reduce motion" stops the twinkling and hides the fireflies.
+- The XYZ yellow, green and blue never change: they match the highlighter colours on the resume example.
+- **Logos in "Required materials":** each item gets its logo(s) on a small white tile: a document for Resume, LinkedIn, Gmail and Outlook for Professional email, GitHub. They are added by `build.mjs` (`REQUIRED_LOGOS`, matched on the item's title, so the Markdown stays plain text) and, like the XYZ colours, keep each brand's own colour in both themes. The shapes come from Simple Icons (CC0). The sign-up links under LinkedIn and GitHub are ordinary Markdown links on their own line, and the build turns a lone sign-up link into a button.
+- **Header logo and favicon:** a sheet of paper with a pencil (shapes from Lucide, ISC licence), the pencil in the copper accent colour.
+
+## How the page behaves
+
+With JavaScript on, the guide is a hub instead of one long scroll (without it, it is still one readable page):
+
+- **One header bar:** the title, a timeline (Home, then one step per section) and the Comfort button, all on a single row. The current step is highlighted and a finished section turns copper with a tick. On wide screens the bar stays at the top; on phones it scrolls away and only the Comfort button stays. The timeline scrolls sideways on narrow screens.
+- **Hub:** a tile for each section (marked "Finished" once you have scrolled to its end) and a saved checklist.
+- **One section at a time, everything in it open.** There is nothing to click to reveal text: you just scroll. Each section ends with links to the previous and next section.
+- **Comfort panel** (top right): time of day (Night or Dawn), text size, line spacing, body font, focus mode (hides the header and dims every card except the one in the middle of the screen) and reduce motion.
+- **Star graph (Section 1, "Common paths within the field"):** the list becomes a constellation, one star per item, laid out like the Big Dipper (seven items, seven stars). Hover a star (or focus it with the keyboard) to see what it is. Click it to keep it open: it then stays on that star until you click a different one. It is built from the list in the Markdown, so the wording is still yours to edit there; with scripts off, and when printing, you get the plain list. Each item ends with `Example projects:` followed by a nested list, and those become the example projects shown under the star's description (edit, add or remove them in the Markdown; an item with no nested list just shows no examples). Add or remove an item and the stars rearrange themselves (into a zigzag if the count is not seven). The card is found by its id (`GRAPH_CARD` at the bottom of `src/tools.js`) and the star positions are the `DIPPER` list next to it.
+- **"Try it" cards:** an XYZ bullet builder, a STAR story builder (six slots) and interview flashcards with an optional timer.
+- Routing uses the URL hash (`#section-4`, `#the-star-method`), so every old link still works and the back button behaves.
+
+Everything is saved in the browser's `localStorage` under one key (`student-guide:v1`). Nothing is sent anywhere, and there is no tracking.
+"Clear my progress" in the Comfort panel removes the finished sections and the checklist; each tool has its own clear button for what you typed.
+
+### Edit the hub without touching code
+
+| File | What it controls |
+| --- | --- |
+| `content/paths.json` | The checklist items and the card each one links to |
+| `content/practice-cards.json` | The interview flashcards (question, the guide's advice, and which card to link to) |
+
+Both files point at cards by their id (the lowercase-with-dashes version of the card title, such as `the-star-method`; the three tool cards are
+`try-xyz`, `try-star` and `try-practice`). `npm run build` stops with a clear message if an id does not exist.
+The text in these two files is interface copy written for the hub, not part of the guide's Markdown, so it is not covered by `npm run check`.
 
 ## Add a section (for example, a Projects section)
 
