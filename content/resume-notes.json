@@ -1,0 +1,30 @@
+[
+  {
+    "heading": "Education",
+    "html": "GPA is shown because it is above 3.5, with awards and scholarships listed beside it. Coursework works as keywords that help get past automated filters."
+  },
+  {
+    "heading": "Skills",
+    "html": "Grouped by category, and every tool listed also appears in the experience or projects below, so each one is backed up."
+  },
+  {
+    "heading": "Experience: AI Software Engineer Intern",
+    "html": "<strong>Best XYZ example:</strong> the RAG bullet. X is the improved retrieval, Y is the 51% to 95% recall jump, and Z is the BM25 hybrid pipeline. Starting each bullet with a strong action verb (Boosted, Spearheaded) keeps it punchy."
+  },
+  {
+    "heading": "Experience: Software Engineer Intern",
+    "html": "Before and after numbers make the impact easy to verify. Naming the technologies in the Z part also matches recruiter keyword searches."
+  },
+  {
+    "heading": "Experience: Co-Founder/Software Engineer",
+    "html": "Shows startup initiative. The last bullet has no metric, so it is a candidate to rewrite in XYZ form."
+  },
+  {
+    "heading": "Projects",
+    "html": "These are self-driven research and personal projects, not class assignments. They are aligned with the AI career target and are the kind of project recruiters look for."
+  },
+  {
+    "heading": "Leadership experience",
+    "html": "Leadership shows soft skills: communication, teamwork, and initiative while juggling school."
+  }
+]

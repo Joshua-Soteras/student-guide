@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}: getting a job or internship in tech</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#2a4fd6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{title}}: getting a job or internship in tech">
+  <meta property="og:description" content="{{description}}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a4fd6'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='white'%3ECS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v={{cssVer}}">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip-link" href="#guide">Skip to the guide</a>
+  <div class="progress" aria-hidden="true"><div class="progress-bar"></div></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">For computer science students</p>
+      <h1>{{title}}</h1>
+      <p class="hero-sub">Getting a job or internship in tech, from finding your niche to acing the interview.</p>
+      <p class="hero-meta">{{sectionCount}} sections &middot; about {{minutes}} minute read</p>
+      <p class="hero-cta">
+        <a class="btn btn-primary" href="#{{firstId}}">Start reading</a>
+        <a class="btn" href="#{{resumeId}}">Jump to resume tips</a>
+      </p>
+    </div>
+  </header>
+
+  <div class="topbar">
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Contents</span>
+    </button>
+    <span class="topbar-current" aria-hidden="true"></span>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="Table of contents">
+      <p class="toc-heading">Contents</p>
+      <ol class="toc-list">
+{{toc}}
+      </ol>
+    </nav>
+
+    <main id="guide" class="guide" tabindex="-1">
+      <div class="toolbar">
+        <button type="button" class="chip-btn" data-expand-all>Expand all</button>
+        <button type="button" class="chip-btn" data-collapse-all>Collapse all</button>
+      </div>
+{{content}}
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>Written by <a href="{{authorSite}}" target="_blank" rel="noopener noreferrer">{{authorName}}<span class="sr-only"> (opens in a new tab)</span></a>, a Cal State LA computer science student.</p>
+    <p class="footer-note">This guide is general advice. Details vary by field and company, so adapt it to yours.</p>
+  </footer>
+
+  <button type="button" class="to-top" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="app.js?v={{jsVer}}" defer></script>
+</body>
+</html>

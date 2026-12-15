@@ -1,0 +1,15 @@
+{
+  "name": "student-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A practical guide for computer science students on getting a job or internship in tech.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node dev.mjs",
+    "check": "node build.mjs --check"
+  },
+  "dependencies": {
+    "marked": "^18.4.0"
+  }
+}
