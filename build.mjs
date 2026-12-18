@@ -457,6 +457,7 @@ function resumeCard() {
 <figure class="resume-figure">
   <a href="assets/resume-highlighted.pdf" target="_blank" rel="noopener noreferrer"><img src="assets/resume-highlighted.png" width="1445" height="1870" loading="lazy" decoding="async" alt="A one-page software engineering resume with the Experience, Projects and Leadership bullets highlighted in yellow (X), green (Y) and blue (Z). Open the PDF for the full text."></a>
   <figcaption>Tap the resume to open the PDF, or <a href="assets/resume-highlighted.pdf" download>download it</a>. Phone and email were removed from this copy for privacy.</figcaption>
+  <figcaption class="print-caption">Resume example. Phone and email were removed from this copy for privacy.</figcaption>
 </figure>
 ${noteList}`;
 }
@@ -593,6 +594,14 @@ function build() {
     )
     .join('\n');
 
+  // A plain contents list for page 1 of the PDF (hidden on screen): each section, then its cards.
+  const printContents =
+    '<nav class="print-contents" aria-label="Contents"><h2>Contents</h2><ul>' +
+    sections
+      .map((s) => `<li>${s.num ? `Section ${s.num}: ` : ''}${s.titleHtml}<ul>${s.subs.filter((c) => !c.tool).map((c) => `<li>${c.titleHtml}</li>`).join('')}</ul></li>`)
+      .join('') +
+    '</ul></nav>';
+
   const title = (docTitle ?? 'Student Guide').split(':')[0].trim();
   const resumeSection = sections.find((s) => /resume building/i.test(s.title));
   const first = sections[0];
@@ -616,6 +625,8 @@ function build() {
     .replaceAll('{{toc}}', toc)
     .replaceAll('{{sky}}', skyHtml())
     .replaceAll('{{pdfLink}}', pdfLinkHtml())
+    .replaceAll('{{printContents}}', printContents)
+    .replaceAll('{{pdfDate}}', new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }))
     .replaceAll('{{authorName}}', esc(AUTHOR.name))
     .replaceAll('{{authorSite}}', esc(AUTHOR.site))
     .replaceAll('{{cssVer}}', ver(css))

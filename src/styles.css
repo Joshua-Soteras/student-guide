@@ -187,7 +187,7 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 /* a quiet line under the buttons: the whole guide as one file, for asking an AI questions about it */
 .hero-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 18px 0 0; color: var(--muted); font-size: 0.93rem; }
 .hero-pdf a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--link); text-underline-offset: 3px; }
-.print-note { display: none; }
+.print-note, .print-contents, .print-caption { display: none; }
 .btn {
   display: inline-block; padding: 12px 20px; border-radius: 3px; text-decoration: none;
   font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
@@ -774,27 +774,125 @@ html.js { --header-h: 0px; --comfort-top: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 55%, var(--bg)); border: 2px solid var(--bg); }
 
-/* ── print: dawn colours on white paper, everything shown, no chrome ─────── */
+/* ── print and PDF: plain black on white, one typeface, no decoration ───────
+   This is what a student prints, and what `npm run pdf` turns into the downloadable PDF (so it reads the same
+   for a person and for an AI chat). Content stays in reading order; chrome, colour, icons and boxes go. */
 @media print {
-  @page { size: Letter; margin: 16mm 15mm; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-  body { background: #fff; font-size: 11.5pt; }
-  .print-note { display: block; margin: 10px 0 0; color: #475770; font-size: 0.95em; }
-  .hero-pdf { display: none !important; }
-  /* paper (and a PDF fed to an AI) cannot be clicked, so write each web address out after its link text */
-  .card-body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.82em; margin-left: 0; color: #475770; overflow-wrap: anywhere; }
-  a .sr-only { display: none !important; }
-  .card-body .req-action a[href^="http"]::after { margin-left: 0.4em; }
-  /* each chapter starts on a fresh page, so a heading is never left alone at the bottom of one */
-  .section + .section { break-before: page; }
-  .gp { display: none !important; }
-  .gp-source[hidden] { display: block !important; }
-  .sky, .progress, .topbar, .comfort-btn, .toc, .to-top, .hero-cta, .skip-link, .hub, .comfort, .section-nav, .card-tool { display: none !important; }
+  @page {
+    size: Letter; margin: 20mm 18mm 22mm;
+    @bottom-center { content: "Student Guide  \00b7  Page " counter(page) " of " counter(pages); font: 8.5pt Helvetica, Arial, sans-serif; color: #555; }
+  }
+  :root, html[data-font], html[data-spacing], html[data-size], html[data-theme] {
+    --font: "Helvetica Neue", Helvetica, Arial, sans-serif; --serif: var(--font); --font-display: var(--font); --font-mono: var(--font);
+    --bg: #fff; --ink: #000; --ink-2: #1c1c1c; --muted: #444; --line: #c9c9c9; --line-strong: #8a8a8a; --control: #666;
+    --link: #000; --focus: #000; --accent: #000; --accent-text: #000; --arcane: #000; --glow: #000; --lh: 1.5;
+    --panel: #fff; --panel-solid: #fff; --field: #fff; --text-glow: none; --shadow: none;
+  }
+  html, html[data-size] { font-size: 10.5pt; }
+  *, *::before, *::after {
+    transition: none !important; animation: none !important; box-shadow: none !important; text-shadow: none !important;
+    text-transform: none !important; letter-spacing: normal !important; filter: none !important;
+  }
+  body { background: #fff; color: #000; font: 10.5pt/1.5 var(--font); }
+  main, .guide { max-width: none; margin: 0; padding: 0; }
+
+  /* nothing interactive or decorative */
+  .sky, .progress, .topbar, .comfort-btn, .toc, .to-top, .hero-cta, .hero-pdf, .hero-meta, .skip-link, .hub, .comfort,
+  .section-nav, .card-tool, .section-num, .brand, .req-icons, .gp, .callout-title svg, .sr-only { display: none !important; }
   .section[hidden] { display: block !important; }
   .section-nav[hidden], .hub[hidden] { display: none !important; }
-  .hero { padding: 0 0 12px; background: none; }
+  .gp-source[hidden] { display: block !important; }
+
+  /* page 1: title, a plain description and the contents */
+  .hero { padding: 0; background: none; text-align: left; }
   .hero::after { display: none; }
-  .layout { display: block; padding: 0; }
-  .card { box-shadow: none; background: #fff; break-inside: avoid-page; }
-  .footer { border: 0; background: none; }
+  .hero-inner { max-width: none; }
+  .eyebrow { margin: 0 0 3pt; font-size: 9.5pt; color: #444; }
+  .eyebrow::before { content: none; }
+  .hero h1 { margin: 0 0 4pt; font-size: 27pt; line-height: 1.15; font-weight: 700; }
+  .hero-sub { margin: 0 0 8pt; max-width: none; font-size: 12.5pt; color: #1c1c1c; }
+  .print-note { display: block; margin: 0 0 4pt; font-size: 9.5pt; color: #444; }
+  .print-contents { display: block; margin: 16pt 0 0; padding: 10pt 0 0; border-top: 0.75pt solid #000; }
+  .print-contents h2 { margin: 0 0 6pt; font-size: 13pt; font-weight: 700; }
+  .print-contents ul { margin: 0; padding: 0; list-style: none; }
+  .print-contents > ul > li { margin: 0 0 5pt; font-size: 10pt; font-weight: 700; break-inside: avoid; }
+  .print-contents li li { margin: 0; padding-left: 14pt; font-weight: 400; font-size: 9pt; line-height: 1.32; }
+  .layout { display: block; padding: 0; margin-top: 18pt; }
+
+  /* sections and cards: plain headings, no boxes */
+  .section + .section { break-before: page; }
+  .section:first-child + .section { break-before: page; }
+  .section-head { display: block; margin: 0 0 12pt; padding: 0 0 5pt; border-bottom: 0.75pt solid #000; }
+  .section-head:not(:has(.section-num)) .kicker { display: none; }
+  .kicker { margin: 0 0 2pt; font-size: 9.5pt; color: #444; }
+  .kicker::before { content: none; }
+  .section-head h2 { margin: 0; font-size: 18pt; line-height: 1.2; font-weight: 700; }
+  .section-lead { margin: 0 0 8pt; font-size: 1rem; color: #000; }
+  .card { margin: 0 0 12pt; padding: 0; border: 0; border-radius: 0; background: none; break-inside: auto; }
+  .card-title { margin: 14pt 0 4pt; padding: 0; border: 0; font-size: 12.5pt; line-height: 1.3; font-weight: 700; color: #000; break-after: avoid; }
+  .card-body { padding: 0; }
+  h2, h3, h4 { break-after: avoid; }
+  h4, .resources-title, .labeled-title { margin: 9pt 0 2pt; font-size: 10.5pt !important; font-weight: 700; color: #000; }
+  p, ul, ol { margin: 0 0 6pt; orphans: 3; widows: 3; }
+  li { margin: 0 0 2pt; }
+  li::marker { color: #000; }
+  a { color: #000; text-decoration: none; border: 0; }
+  strong { font-weight: 700; }
+
+  /* every web address is written out after its link text, since paper and a PDF fed to an AI cannot be clicked */
+  .card-body a[href^="http"]::after { content: "(" attr(href) ")"; font-size: 0.8em; margin-left: 0.3em; color: #444; word-break: break-all; }
+  .req-action { margin: 4pt 0 8pt; }
+  .req-action a, .btn { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: #000; font: inherit; text-decoration: none; }
+
+  /* notes: a bold label, then the text, with a thin rule down the side */
+  .callout { margin: 8pt 0; padding: 2pt 0 2pt 9pt; border: 0; border-left: 1.5pt solid #777; border-radius: 0; background: none; break-inside: avoid; }
+  .callout-title { display: block; margin: 0 0 2pt; font: inherit; font-weight: 700; color: #000; }
+  .callout-body > :last-child { margin-bottom: 0; }
+
+  /* the boxed and coloured pieces become plain text */
+  .level-cards, .xyz-cards, .before-after { display: block; }
+  .level-card, .xyz-card, .ba, .step, .resources, .further, .formula, .formula-line { margin: 6pt 0; padding: 0; border: 0; border-radius: 0; background: none; color: #000; }
+  .pill, .ba-tag, .xyz-letter, .star-chip, .step-marker, .labeled-title { display: inline; width: auto; height: auto; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none !important; color: #000 !important; font-weight: 700; }
+  .step { display: grid !important; grid-template-columns: 16pt 1fr; gap: 0 6pt; padding: 0 0 8pt !important; }
+  .step::before { content: none !important; }
+  .step-title { margin: 0 0 2pt !important; font-size: 10.5pt !important; }
+  .step-marker { margin: 0; }
+  .step-marker::after { content: "."; }
+  .xyz-letter { display: none; }
+  .ba { display: block; }
+  .ba-tag { margin-right: 4pt; font-size: 1em !important; }
+  .ba-tag::after { content: ":"; }
+  .quote::before, .quote::after, blockquote::before, blockquote::after { content: none !important; }
+  .ba-before, .ba-after, .bad, .good, .star-s, .star-t, .star-a, .star-r { color: #000; background: none; }
+  .table-wrap { overflow: visible; border: 0; }
+  .star-table { width: 100%; border-collapse: collapse; border-spacing: 0; font-size: 9.5pt; }
+  .star-table thead { position: static; left: auto; }
+  .star-table th, .star-table td { display: table-cell; width: auto; padding: 4pt 6pt; border: 0.75pt solid #777; border-radius: 0; background: none; vertical-align: top; text-align: left; white-space: normal; font: inherit; }
+  .star-table th { font-weight: 700; }
+  .star-table thead th, .star-table tbody th, .star-table tbody td { background: none !important; border: 0.75pt solid #777 !important; border-radius: 0 !important; box-shadow: none !important; }
+  .star-table tbody th { width: auto; white-space: normal; }
+  .star-table tbody tr { border: 0 !important; background: none !important; }
+  .star-table tr { display: table-row; break-inside: avoid; border: 0; }
+  /* the STAR table reads row by row for people and for text extractors: each row is a short labelled block */
+  .star-table, .star-table tbody, .star-table tr, .star-table th, .star-table td { display: block; width: auto; }
+  .star-table thead { display: none; }
+  .star-table tr { margin: 0 0 7pt; padding: 0 0 6pt; border-bottom: 0.75pt solid #bbb !important; }
+  .star-table thead th, .star-table tbody th, .star-table tbody td { border: 0 !important; padding: 0 0 2pt; }
+  .star-table tbody th { font-size: 10.5pt; }
+  .star-table td::before { content: attr(data-label) ": "; display: inline; margin: 0; font: inherit; font-weight: 700; color: #000; }
+  .quote, .pq, .pa { margin: 4pt 0; padding: 0; border: 0; background: none; color: #000; }
+  .pq { font-weight: 700; }
+
+  /* the resume example */
+  .card:has(.resume-figure) { break-before: page; }
+  .resume-figure { margin: 8pt 0; break-inside: avoid; text-align: center; }
+  .resume-figure img { width: auto; max-width: 100%; max-height: 195mm; height: auto; border: 0.5pt solid #aaa; }
+  .resume-figure figcaption { display: none; }
+  .resume-figure figcaption.print-caption { display: block; margin-top: 4pt; font-size: 9pt; color: #444; text-align: center; }
+
+  .footer { margin: 16pt 0 0; padding: 8pt 0 0; border: 0; border-top: 0.75pt solid #999; background: none; text-align: left; font-size: 9.5pt; color: #444; }
+  .footer p { margin: 0 0 3pt; }
+  .footer a { text-decoration: none; }
+  .footer a::after { content: none !important; }
+  img, table, tr { break-inside: avoid; }
 }

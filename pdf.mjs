@@ -33,7 +33,7 @@ try {
   const file = join(tmp, 'guide.pdf');
   const r = spawnSync(chrome, [
     '--headless=new', '--disable-gpu', '--no-sandbox', `--user-data-dir=${join(tmp, 'profile')}`,
-    '--no-pdf-header-footer', '--virtual-time-budget=8000', `--print-to-pdf=${file}`,
+    '--no-pdf-header-footer', '--generate-pdf-document-outline', '--export-tagged-pdf', '--virtual-time-budget=8000', `--print-to-pdf=${file}`,
     pathToFileURL(join(ROOT, 'dist', 'index.html')).href,
   ], { stdio: ['ignore', 'ignore', 'pipe'], encoding: 'utf8' });
   if (!existsSync(file) || readFileSync(file).subarray(0, 4).toString() !== '%PDF') {

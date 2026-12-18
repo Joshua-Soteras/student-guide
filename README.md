@@ -20,8 +20,10 @@ Requires Node 20 or newer.
 
 The line under the intro buttons ("Download the whole guide as a PDF") links to `public/assets/student-guide.pdf`, so
 students can upload the guide to an AI chat and ask it questions. `npm run pdf` makes it by printing the page with its
-print styles (light colours, every section, each web address written out after its link) with headless Chrome, so it is
-real text, not a picture. **Run it again after you change anything in `content/`, then commit the PDF and
+print styles with headless Chrome, so it is real text, not a picture. The print styles (`@media print` in
+`src/styles.css`, also what a browser prints) are deliberately plain: black on white, one typeface, no icons, boxes or
+colour, a contents list on page 1, page numbers, PDF bookmarks, every web address written out after its link, and the
+STAR table as labelled rows so a text extractor reads it in order. **Run it again after you change anything in `content/`, then commit the PDF and
 `pdf-source.hash`.** `npm run check` (and so the deploy) fails while the PDF is older than the content, so a stale copy
 can never go live. The link only appears when the PDF exists.
 
