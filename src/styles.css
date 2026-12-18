@@ -13,7 +13,7 @@
 }
 
 /* Student Guide: the same moonlit look as the portfolio (soteras.dev).
-   NIGHT  a navy Lucis sky with stars and copper fireflies. The default.
+   NIGHT  the portfolio's moonlit, overcast Lucis sky (no moon): stars and drifting clouds. The default.
    DAWN   pale ivory with navy ink. Also what the page prints in.
    Blue (--arcane / --glow) is the colour of "you are here" and of anything you can use. Copper (--accent) marks
    things that are done, and small details. Text colours are picked so they stay readable on both skies.
@@ -49,7 +49,7 @@
   --star-r: #8f6a10;
   --sky-top: #cddae8;
   --sky-bottom: #f1eee4;
-  --cloud: rgb(255 255 255 / 0.6);
+  --cloud-filter: brightness(0) invert(1) opacity(0.7); /* the night cloud textures, as plain white */
   --night: 0;
   --text-glow: none;
 
@@ -68,16 +68,16 @@
 
 @media not print {
   html:not([data-theme="dawn"]) {
-    --bg: #060b14;
+    --bg: #0a1216;
     --ink: #dce6ee;
     --ink-2: #b6c4d3;
     --muted: #8fa0b4;
     --line: rgb(220 230 238 / 0.2);
     --line-strong: rgb(220 230 238 / 0.38);
     --control: #7d8da1;
-    --panel: rgb(9 17 31 / 0.9);
-    --panel-solid: #0a1424;
-    --field: rgb(3 7 13 / 0.75);
+    --panel: rgb(11 19 23 / 0.9);
+    --panel-solid: #0c161b;
+    --field: rgb(4 9 11 / 0.75);
     --accent: #d08a43;
     --accent-text: #e0a05c;
     --arcane: #5f98ee;
@@ -93,9 +93,9 @@
     --star-t: #4db3c7;
     --star-a: #d08a43;
     --star-r: #e8c36a;
-    --sky-top: #0b182b;
-    --sky-bottom: #04070d;
-    --cloud: rgb(140 172 210 / 0.17);
+    --sky-top: #0d171c;
+    --sky-bottom: #142328;
+    --cloud-filter: none;
     --night: 1;
     --text-glow: 0 0 14px rgb(168 208 255 / 0.4);
     --shadow: 0 10px 30px -14px rgb(0 0 0 / 0.6), inset 0 0 24px rgb(95 152 238 / 0.06);
@@ -112,7 +112,6 @@ html[data-font="mono"] { --font: var(--font-mono); }
 html[data-font="mono"] body { font-size: 0.95rem; }
 html.calm { scroll-behavior: auto; }
 html.calm *, html.calm *::before, html.calm *::after { transition: none !important; animation: none !important; }
-html.calm .mote { display: none; }
 body {
   margin: 0;
   background: var(--bg);
@@ -139,17 +138,19 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom)); }
 .sky-night, .sky-vignette { position: absolute; inset: 0; opacity: var(--night); transition: opacity 0.7s ease; }
 .sky-vignette { background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.4) 100%); }
+.sky-stars { position: absolute; inset: 0; background: url(assets/sky/stars.webp) 0 0 / 1024px 1024px; }
 .star { position: absolute; border-radius: 50%; background: #dfeaff; opacity: 0.7; animation: twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite; }
 @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
-.cloud { position: absolute; background: radial-gradient(ellipse at center, var(--cloud), transparent 68%); filter: blur(18px); animation: drift var(--dur, 90s) ease-in-out infinite alternate; }
-@keyframes drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
-.mote { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px 2px var(--accent); animation: mote var(--dur, 14s) ease-in-out var(--delay, 0s) infinite; }
-@keyframes mote {
-  0% { transform: translate(0, 0); opacity: 0; }
-  15% { opacity: 0.85; }
-  85% { opacity: 0.85; }
-  100% { transform: translate(var(--dx, 20px), -140px); opacity: 0; }
+/* the very faint stars: far dimmer, so they never compete with the text */
+.star-dim { opacity: 0.18; animation-name: twinkle-dim; animation-duration: var(--dur, 7s); }
+@keyframes twinkle-dim { 0%, 100% { opacity: 0.05; } 50% { opacity: 0.32; } }
+/* clouds: each layer holds two copies of a seamless texture and slides by exactly one copy, so the loop has no seam */
+.cloud-layer {
+  position: absolute; top: 0; bottom: 0; left: 0; width: calc(2 * max(100vw, 1200px));
+  background-size: 50% 100%; background-repeat: repeat-x; filter: var(--cloud-filter);
+  animation: cloud-drift var(--dur, 180s) linear infinite; will-change: transform;
 }
+@keyframes cloud-drift { to { transform: translate3d(-50%, 0, 0); } }
 
 /* ── progress + back to top ───────────────────────────────────────────────── */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; pointer-events: none; }
@@ -175,15 +176,7 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
   background: linear-gradient(90deg, transparent, var(--arcane) 30%, var(--glow) 60%, transparent);
   box-shadow: 0 0 8px var(--arcane); opacity: 0.85;
 }
-.hero-inner { position: relative; z-index: 0; max-width: 1160px; margin: 0 auto; }
-.hero-moon { position: absolute; z-index: -1; top: -30px; right: 7%; width: 96px; height: 96px; border-radius: 50%; opacity: var(--night); transition: opacity 0.7s ease; pointer-events: none; }
-.hero-moon > span { position: absolute; inset: 0; display: block; border-radius: 50%; }
-.moon-halo { box-shadow: 0 0 60px 20px rgb(190 220 255 / 0.22), 0 0 170px 60px rgb(120 170 255 / 0.14); }
-.moon-dark { background: radial-gradient(circle at 40% 38%, rgb(70 92 128 / 0.5), rgb(22 32 54 / 0.7)); }
-.moon-lit { clip-path: url(#moon-lit); background: radial-gradient(circle at 38% 36%, #fbfdf9 0%, #e8efe6 38%, #c3cec8 70%, #98a6a4 100%); }
-.moon-lit::before, .moon-lit::after { content: ""; position: absolute; border-radius: 50%; background: rgb(110 125 132 / 0.3); filter: blur(5px); }
-.moon-lit::before { left: 27%; top: 28%; width: 24%; height: 19%; }
-.moon-lit::after { left: 52%; top: 47%; width: 22%; height: 24%; }
+.hero-inner { position: relative; max-width: 1160px; margin: 0 auto; }
 .eyebrow, .kicker { margin: 0; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
 .eyebrow { margin-bottom: 10px; }
 .eyebrow::before, .kicker::before { content: "// "; content: "// " / ""; color: var(--accent-text); }
@@ -727,7 +720,6 @@ html.js { --header-h: 0px; --comfort-top: 10px; }
   .layout { grid-template-columns: 1fr; gap: 0; padding-top: 12px; }
   .guide { max-width: none; }
   .hero { padding: 64px 20px 48px; }
-  .hero-moon { width: 72px; height: 72px; top: -44px; right: 2%; }
 
   html:not(.js) .toc { position: static; max-height: none; margin-bottom: 16px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 }
@@ -740,7 +732,6 @@ html.js { --header-h: 0px; --comfort-top: 10px; }
 @media (max-width: 720px) {
   body { font-size: 1.03rem; }
   .js .topbar { padding: 0 58px 0 4px; gap: 0; }
-  .hero-moon { width: 52px; height: 52px; top: -60px; right: 5%; }
   .js .comfort-btn { right: 10px; padding: 8px; min-width: 40px; min-height: 40px; justify-content: center; }
   .comfort-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .tl { overflow-x: auto; scroll-snap-type: x proximity; padding: 14px 12px 12px; scrollbar-width: thin; }
@@ -772,7 +763,6 @@ html.js { --header-h: 0px; --comfort-top: 10px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .mote { display: none; }
 }
 
 /* the same scrollbar as the portfolio */
@@ -786,7 +776,7 @@ html.js { --header-h: 0px; --comfort-top: 10px; }
   body { background: #fff; font-size: 11.5pt; }
   .gp { display: none !important; }
   .gp-source[hidden] { display: block !important; }
-  .sky, .progress, .topbar, .comfort-btn, .toc, .to-top, .hero-cta, .hero-moon, .skip-link, .hub, .comfort, .section-nav, .card-tool { display: none !important; }
+  .sky, .progress, .topbar, .comfort-btn, .toc, .to-top, .hero-cta, .skip-link, .hub, .comfort, .section-nav, .card-tool { display: none !important; }
   .section[hidden] { display: block !important; }
   .section-nav[hidden], .hub[hidden] { display: none !important; }
   .hero { padding: 0 0 12px; background: none; }

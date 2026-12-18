@@ -69,7 +69,7 @@ Use every resource available to you as a student. Many programs are free, some a
 Scholarships are worth pursuing for more than the money:
 - **Financial relief:** less debt and less time spent working outside your field, which leaves more time for projects and internships.
 - **Resume value:** awards and scholarships can be listed next to your GPA (see Resume Building). They signal that others have vetted and trusted you.
-- **Networking and exposure:** many are tied to organizations, sponsors, and conferences, which can lead to mentors, recruiters, and internships.
+- **Networking and exposure:** many are tied to organizations, sponsors, and conferences, which can lead to mentors, recruiters, and internships (see Networking).
 - **Credibility:** they show initiative and consistency, which supports your story in interviews.
 
 ### Cal State LA resources (examples)
@@ -88,6 +88,7 @@ Joining a club or student organization is one of the best investments you can ma
 - **Communication and teamwork:** you learn to work with people who have different strengths and different areas to grow in, and to make the most of what each person brings.
 - **Leadership:** you learn how to lead and guide others toward a shared goal, and how to keep a team organized until the task is done.
 - **Real projects:** clubs give you a place to build things outside of class, which strengthens your Projects section (see Resume Building).
+- **Connections:** you meet classmates, upperclassmen, and sponsors who share your interests, which is where networking starts (see Networking).
 - **Self-awareness and growth:** working with others shows you where you're strong and where you can improve, and gives you a chance to work on those areas.
 
 **A personal example**
@@ -95,6 +96,25 @@ Many students start out shy or nervous about leading, and that's normal. By step
 
 **Why it matters for your career**
 These are the soft skills employers look for, and they give you real stories for behavioral interviews (see the STAR method) and for your Leadership section.
+
+### Networking: why it matters
+Networking is just as important as your technical skills and your soft skills. You can be a strong engineer and a great teammate, but people can only recommend, mentor, or hire someone they know exists. A network gives you new connections, and those connections open doors to opportunities, including internships and jobs.
+
+You may have heard that "your network is your net worth." The idea behind it is that you are stronger as a community. The people you know teach you things, tell you about openings, and speak up for you, and you do the same for them.
+
+Networking is not about using people. It is about being curious about the work other people do and staying in touch with them.
+
+### Networking: how to start
+- **Join clubs and organizations:** you meet classmates, upperclassmen, and sponsors who share your interests (see The importance of club organizations).
+- **Send a cold message:** pick a company you're interested in, for example Nintendo. If you find a recruiter there, or someone who works there as a software engineer or game developer, send them a short email or LinkedIn message. Introduce yourself, say what interests you about their work, and see whether they respond. If they do, let the conversation develop from there (see Networking and cold outreach for the steps).
+- **Have coffee chats:** a coffee chat is a one-on-one conversation, in person or online. You usually reach out because you want to learn from that person: what their day-to-day looks like, and the journey that got them where they are. It is a good way to connect, and it is a conversation, not a job interview, so don't ask for a job. Questions to bring: What does a typical day look like? How did you get into this role? What do you wish you had known when you were a student? Afterward, send a thank-you within a day or two and mention something specific from your conversation.
+- **Talk to the people around you:** your classmates, alumni, professors, and teachers. Classmates will end up at companies you want to work for, and professors and alumni often know about openings and can introduce you to people. Cal State LA's alumni mentoring and alumni networks live on Golden Eagles Connect.
+
+**Helpful guides**
+- [Berkeley Career Center: 5 tips for reaching out](https://career.berkeley.edu/prepare-for-success/networking/5-tips-for-reaching-out/)
+- [Duke Career Hub: Informational interviewing guide](https://careerhub.students.duke.edu/resources/informational-interviewing-guide/)
+- [Santa Clara University: Guide to coffee chats](https://www.scu.edu/business/undergraduates/beyond-the-classroom/professional-development-program/peer-career-consultant-blogs/jasmine-lam-guide-to-coffee-chats.html)
+- [Cal State LA: Golden Eagles Connect (alumni mentoring)](https://www.calstatela.edu/alumni/mentoring)
 
 ### Early-career programs for students
 Many companies run programs for first- and second-year students, so you can get experience before the usual internship cycle.
@@ -105,7 +125,7 @@ Many companies run programs for first- and second-year students, so you can get 
 ## Section 3: Internships
 
 ### Why internships matter
-Internships give you practical, hands-on experience that the classroom can't fully teach. You learn how the work really gets done in the field, and you build skills, connections, and a track record that employers look for.
+Internships give you practical, hands-on experience that the classroom can't fully teach. You learn how the work really gets done in the field, and you build skills, connections (see Networking), and a track record that employers look for.
 
 ### Internship levels
 
@@ -129,7 +149,7 @@ Have these four things ready before you apply. Each one matters.
    Your resume is a snapshot of who you are: your skills, interests, and experience. It shows a recruiter whether you fit what they're looking for. For example, if a company is hiring a web developer, your resume should make it clear you have the required skills.
 
 2. **LinkedIn**
-   LinkedIn is social media for your career. It shows how involved you are beyond coursework, such as clubs and job updates, and it is especially valuable for networking.
+   LinkedIn is social media for your career. It shows how involved you are beyond coursework, such as clubs and job updates, and it is especially valuable for networking (see Networking).
 
    [Sign up for LinkedIn](https://www.linkedin.com/signup)
 
@@ -233,7 +253,7 @@ Mirror the keywords in each job posting and put the most relevant skills and pro
 There are several ways to land an internship or job. The strongest approach is usually to combine them.
 
 ### Networking and cold outreach
-Networking means building connections with people in the industry, and one common form is the **cold message or email**: reaching out to a recruiter or employee you have never spoken to and have no connection to.
+Networking means building connections with people in the industry (see Networking for why it matters and how to start). One common form is the **cold message or email**: reaching out to a recruiter or employee you have never spoken to and have no connection to.
 
 - Introduce yourself briefly and say what you're interested in learning about.
 - Ask if they have any open positions, and ask any questions you have about the company.
@@ -249,7 +269,7 @@ The most common route: find a posting and submit your resume.
 ### Conferences
 Conferences are events that run from 1 to 4 days, with many companies attending or sponsoring.
 
-- A great place to **network in person**.
+- A great place to **network in person** (see Networking).
 - You can hand your resume directly to a real recruiter.
 - This often leads to an **on-site interview** and even a **return offer**.
 

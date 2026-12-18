@@ -41,10 +41,10 @@ Links to other websites automatically open in a new tab and say so to screen rea
 
 ## The look
 
-It matches the portfolio (soteras.dev): a moonlit navy sky with stars, drifting clouds and copper fireflies, glass panels with thin borders, Cinzel headings, Fira Code labels, and a moon at tonight's real phase. **Night** is the default; **Dawn** is the pale version, and it is also what prints.
+It follows the portfolio (soteras.dev): the same teal-slate night sky as the portfolio (stars and drifting clouds, no moon), glass panels with thin borders, Cinzel headings and Fira Code labels. The portfolio's fireflies and moon are left out on purpose, to keep the page calm. **Night** is the default; **Dawn** is the pale version, and it is also what prints.
 
 - All colours live in two palettes at the top of `src/styles.css` (the dawn values in `:root`, the night values under `html:not([data-theme="dawn"])`). Change a colour there and it changes everywhere. Blue marks "you are here" and anything clickable; copper marks things that are done.
-- The sky is plain HTML and CSS made by `build.mjs` (`skyHtml`), with the same seed as the portfolio, so it is the same sky and works without scripts. "Reduce motion" stops the twinkling and hides the fireflies.
+- The sky is plain HTML and CSS made by `build.mjs` (`skyHtml`), with the same seed as the portfolio, so it is the same sky and works without scripts. "Reduce motion" stops the twinkling.
 - The XYZ yellow, green and blue never change: they match the highlighter colours on the resume example.
 - **Logos in "Required materials":** each item gets its logo(s) on a small white tile: a document for Resume, LinkedIn, Gmail and Outlook for Professional email, GitHub. They are added by `build.mjs` (`REQUIRED_LOGOS`, matched on the item's title, so the Markdown stays plain text) and, like the XYZ colours, keep each brand's own colour in both themes. The shapes come from Simple Icons (CC0). The sign-up links under LinkedIn and GitHub are ordinary Markdown links on their own line, and the build turns a lone sign-up link into a button.
 - **Header logo and favicon:** a sheet of paper with a pencil (shapes from Lucide, ISC licence), the pencil in the copper accent colour.

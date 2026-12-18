@@ -315,22 +315,6 @@
   addEventListener('resize', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } });
   toTop?.addEventListener('click', () => scrollTo({ top: 0, behavior: smooth() }));
 
-  // ── the moon in the hero, at tonight's real phase (same maths as the portfolio) ─
-  const moon = $('.hero-moon');
-  if (moon) {
-    const SYNODIC = 29.530588853;
-    const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14); // a reference new moon
-    const f = ((((Date.now() - NEW_MOON) / 86400000) % SYNODIC) + SYNODIC) % SYNODIC / SYNODIC; // 0 new, 0.5 full
-    const waxing = f <= 0.5;
-    const p = waxing ? f : 1 - f;
-    const rt = 0.5 * Math.abs(Math.cos(2 * Math.PI * p)); // half-width of the shadow line
-    const lit = (1 - Math.cos(2 * Math.PI * f)) / 2; // how much of the disc is lit
-    const shape = `M0.5 0 A0.5 0.5 0 0 1 0.5 1 A${rt.toFixed(4)} 0.5 0 0 ${p > 0.25 ? 1 : 0} 0.5 0 Z`;
-    moon.innerHTML =
-      `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="moon-lit" clipPathUnits="objectBoundingBox"><path d="${shape}"${waxing ? '' : ' transform="translate(1 0) scale(-1 1)"'}/></clipPath></defs></svg>` +
-      `<span class="moon-halo" style="opacity:${(0.2 + 0.8 * lit).toFixed(2)}"></span><span class="moon-dark"></span><span class="moon-lit"></span>`;
-  }
-
   // ── go ─────────────────────────────────────────────────────────────────────
   applySettings();
   syncPanel();

@@ -17,8 +17,9 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
 const CHECK = process.argv.includes('--check');
 
-// The night sky behind the page: the same stars, clouds and fireflies as soteras.dev (same seed, so it is the
-// same sky). Plain HTML and CSS, so it also works with scripts off. Calm mode and the dawn theme quiet it.
+// The night sky behind the page: the same sky as soteras.dev (fine star field, a few twinkling stars,
+// three banks of drifting cloud, same seed), with no moon. Plain HTML and CSS, so it also works with
+// scripts off. Calm mode, reduced motion and the dawn theme quiet it.
 function skyHtml() {
   const rng = (seed) => {
     let a = seed;
@@ -34,22 +35,24 @@ function skyHtml() {
     const roll = rand();
     return { x: rand() * 100, y: rand() * 100, size: roll < 0.1 ? 2.5 : roll < 0.4 ? 1.6 : 1, dur: 3 + rand() * 5, delay: rand() * 6 };
   });
-  const motes = Array.from({ length: 14 }, () => ({ x: rand() * 100, y: 55 + rand() * 45, dur: 12 + rand() * 10, delay: rand() * 14, dx: (rand() - 0.5) * 80 }));
+  // very faint extra stars: tiny, pale, slow
+  const dim = Array.from({ length: 26 }, () => ({ x: rand() * 100, y: rand() * 100, size: rand() < 0.25 ? 1.5 : 1, dur: 5 + rand() * 6, delay: rand() * 9 }));
+  // cloud banks, far to near; the nearer ones drift faster
   const clouds = [
-    { top: '6%', left: '-10%', width: '70%', height: '22%', dur: 90 },
-    { top: '30%', left: '30%', width: '80%', height: '26%', dur: 120 },
-    { top: '62%', left: '-20%', width: '90%', height: '30%', dur: 150 },
+    { name: 'veil', dur: 260 },
+    { name: 'bank', dur: 170 },
+    { name: 'puffs', dur: 120 },
   ];
   const f = (n) => n.toFixed(2);
+  const dot = (cls, x) => `<span class="${cls}" style="left:${f(x.x)}%;top:${f(x.y)}%;width:${x.size}px;height:${x.size}px;--dur:${f(x.dur)}s;--delay:${f(x.delay)}s"></span>`;
   return [
     '<div class="sky" aria-hidden="true">',
     '<div class="sky-night">',
-    ...stars.map((x) => `<span class="star" style="left:${f(x.x)}%;top:${f(x.y)}%;width:${x.size}px;height:${x.size}px;--dur:${f(x.dur)}s;--delay:${f(x.delay)}s"></span>`),
+    '<div class="sky-stars"></div>',
+    ...stars.map((x) => dot('star', x)),
+    ...dim.map((x) => dot('star star-dim', x)),
     '</div>',
-    ...clouds.map((c) => `<div class="cloud" style="top:${c.top};left:${c.left};width:${c.width};height:${c.height};--dur:${c.dur}s"></div>`),
-    '<div class="sky-night">',
-    ...motes.map((m) => `<span class="mote" style="left:${f(m.x)}%;top:${f(m.y)}%;--dur:${f(m.dur)}s;--delay:${f(m.delay)}s;--dx:${m.dx.toFixed(0)}px"></span>`),
-    '</div>',
+    ...clouds.map((c) => `<div class="cloud-layer" style="background-image:url(assets/sky/cloud-${c.name}.webp);--dur:${c.dur}s"></div>`),
     '<div class="sky-vignette"></div>',
     '</div>',
   ].join('');
