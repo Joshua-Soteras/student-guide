@@ -9,9 +9,10 @@
 
 import { Marked, marked } from 'marked';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contentHash } from './pdf-hash.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -56,6 +57,18 @@ function skyHtml() {
     '<div class="sky-vignette"></div>',
     '</div>',
   ].join('');
+}
+
+// The downloadable PDF of the whole guide (made by `npm run pdf`, kept in public/assets). The link under the
+// intro buttons only appears when the file exists, so the page never links to nothing.
+const PDF = 'public/assets/student-guide.pdf';
+function pdfLinkHtml() {
+  const file = join(ROOT, PDF);
+  if (!existsSync(file)) return '';
+  const bytes = statSync(file).size;
+  const size = bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+  const icon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>';
+  return `<p class="hero-pdf"><a href="assets/student-guide.pdf" download>${icon}Download the whole guide as a PDF</a><span>${size}. Upload it to an AI chat and ask it questions.</span></p>`;
 }
 
 const AUTHOR = { name: 'Joshua Soteras', site: 'https://soteras.dev/' };
@@ -602,6 +615,7 @@ function build() {
     .replaceAll('{{resumeId}}', resumeSection?.id ?? first?.id ?? '')
     .replaceAll('{{toc}}', toc)
     .replaceAll('{{sky}}', skyHtml())
+    .replaceAll('{{pdfLink}}', pdfLinkHtml())
     .replaceAll('{{authorName}}', esc(AUTHOR.name))
     .replaceAll('{{authorSite}}', esc(AUTHOR.site))
     .replaceAll('{{cssVer}}', ver(css))
@@ -655,6 +669,10 @@ function check({ parts, html }) {
   // 4. images have alt text; external links are safe
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt="[^"]+"/.test(m[0])) problems.push(`image without alt text: ${m[0].slice(0, 60)}`);
   for (const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) if (!/rel="[^"]*noopener/.test(m[0])) problems.push('target=_blank link without rel=noopener');
+
+  // 5. the downloadable PDF exists and was made from the current content
+  if (!existsSync(join(ROOT, PDF))) problems.push(`${PDF} is missing: run \`npm run pdf\``);
+  else if (!existsSync(join(ROOT, 'pdf-source.hash')) || read('pdf-source.hash').trim() !== contentHash(ROOT)) problems.push('the PDF is older than content/: run `npm run pdf` and commit the result');
 
   console.log(`check: ${want.length} words from the Markdown, ${hrefs.size} links, ${ids.length} ids`);
   if (problems.length) {

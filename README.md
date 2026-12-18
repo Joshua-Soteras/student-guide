@@ -11,9 +11,19 @@ npm install
 npm run dev      # builds, serves http://localhost:4173 and rebuilds when you save a file
 npm run build    # writes the site to dist/
 npm run check    # builds, then fails if any word or link from the Markdown is missing from the page
+npm run pdf      # remakes the downloadable PDF of the whole guide (needs Google Chrome)
 ```
 
 Requires Node 20 or newer.
+
+### The PDF download
+
+The line under the intro buttons ("Download the whole guide as a PDF") links to `public/assets/student-guide.pdf`, so
+students can upload the guide to an AI chat and ask it questions. `npm run pdf` makes it by printing the page with its
+print styles (light colours, every section, each web address written out after its link) with headless Chrome, so it is
+real text, not a picture. **Run it again after you change anything in `content/`, then commit the PDF and
+`pdf-source.hash`.** `npm run check` (and so the deploy) fails while the PDF is older than the content, so a stale copy
+can never go live. The link only appears when the PDF exists.
 
 ## Edit the guide
 

@@ -7,7 +7,8 @@
   "scripts": {
     "build": "node build.mjs",
     "dev": "node dev.mjs",
-    "check": "node build.mjs --check"
+    "check": "node build.mjs --check",
+    "pdf": "node pdf.mjs"
   },
   "dependencies": {
     "marked": "^18.4.0"
